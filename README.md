@@ -66,7 +66,10 @@ See part 3 below for announcements, reports and settings.
   access, by adding it to the build command. Because Render's free-tier SQLite database does not
   persist across redeploys, leave these env vars set permanently rather than removing them after
   first use, so the account is recreated on every deploy, unless or until the project moves to a
-  persistent database.
+  persistent database. Because the command runs on every build and resets the account to the env
+  var values, a password change made through the app's own UI is overwritten back to
+  `BOOTSTRAP_ADMIN_PASSWORD` on the next redeploy — that is intended for this one bootstrap
+  account, not a bug.
 - Student and faculty IDs are generated automatically.
 - Added to the design: program, curriculum, statuses and guardian relationship on the
   student form; status on the faculty form; Edit buttons for subjects.
