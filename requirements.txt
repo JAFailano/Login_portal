@@ -1,2 +1,4 @@
 Django>=5.2,<6.0
 tzdata
+gunicorn>=23.0,<24.0
+whitenoise>=6.8,<7.0
