@@ -19,7 +19,24 @@ if not SECRET_KEY:
             "running with DEBUG=0 (production)."
         )
 
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()
+]
+
+# Render (and most PaaS hosts) terminate HTTPS at a proxy and forward plain HTTP
+# internally, so Django must trust the proxy's forwarded-proto header to know a
+# request was really HTTPS. Without this, CSRF's origin check rejects every
+# login POST in production.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()
+]
+
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = True
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -74,7 +91,10 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        # Non-manifest storage: no collectstatic manifest (staticfiles.json) is required
+        # for tests/dev runs, but still get gzip/brotli compression from whitenoise.
+        # Trade-off: no cache-busted filenames. Fine at this project's scale.
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
 # Uploaded photos. They are only served through a view that checks who is asking.

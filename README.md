@@ -4,6 +4,10 @@ Student interface built with Python and Django.
 
 ## Run it in VS Code
 
+DEBUG now defaults to off, so local development needs `DEBUG=1` set in your
+terminal (e.g. in a `.env` file, `set DEBUG=1` on Command Prompt, or
+`$env:DEBUG=1` on PowerShell) before the steps below.
+
 1. Unzip, then **File > Open Folder** and choose `student_portal`.
 2. Open **Terminal > New Terminal**.
 3. Create and activate a virtual environment.
