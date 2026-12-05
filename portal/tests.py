@@ -1,6 +1,7 @@
 import re
 from decimal import Decimal
 from io import StringIO
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -406,6 +407,51 @@ class SystemTests(TestCase):
                                     {"identifier": "admin", "password": "Admin@123"})
         self.assertRedirects(response, reverse("manage_login"))
         self.assertNotIn("_auth_user_id", self.client.session)
+
+
+class BootstrapAdminTests(TestCase):
+    ENV = {"BOOTSTRAP_ADMIN_USERNAME": "bossadmin", "BOOTSTRAP_ADMIN_ID": "ADM-BOSS-01",
+          "BOOTSTRAP_ADMIN_PASSWORD": "Bootstrap#123"}
+
+    def run_command(self):
+        out = StringIO()
+        call_command("bootstrap_admin", stdout=out)
+        return out.getvalue()
+
+    def test_does_nothing_when_env_vars_are_unset(self):
+        before = User.objects.count()
+        output = self.run_command()
+        self.assertEqual(User.objects.count(), before)
+        self.assertIn("skipping", output)
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_first_run_creates_a_working_admin(self):
+        self.run_command()
+        user = User.objects.get(username="bossadmin")
+        self.assertTrue(user.is_staff)
+        self.assertTrue(user.is_active)
+        self.assertTrue(user.check_password("Bootstrap#123"))
+        profile = AdminProfile.objects.get(user=user)
+        self.assertEqual(profile.admin_id, "ADM-BOSS-01")
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_second_run_does_not_duplicate(self):
+        self.run_command()
+        self.run_command()
+        self.assertEqual(User.objects.filter(username="bossadmin").count(), 1)
+        self.assertEqual(AdminProfile.objects.filter(admin_id="ADM-BOSS-01").count(), 1)
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_refuses_to_overwrite_a_non_admin_account(self):
+        User.objects.create_user("bossadmin", password="Whatever#123")
+        output = self.run_command()
+        self.assertIn("not an admin account", output)
+        self.assertFalse(AdminProfile.objects.filter(admin_id="ADM-BOSS-01").exists())
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_the_password_is_never_printed(self):
+        output = self.run_command()
+        self.assertNotIn("Bootstrap#123", output)
 
 
 class DocumentationTests(TestCase):

@@ -60,6 +60,13 @@ Login, forgot password, dashboard, students, faculty and courses are built.
 See part 3 below for announcements, reports and settings.
 
 - Admin password reset links print in the terminal.
+- Setting `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_ID` and `BOOTSTRAP_ADMIN_PASSWORD` as
+  environment variables and running `python manage.py bootstrap_admin` creates (or updates the
+  password of) one specific admin account, with no `DEBUG` gate — useful on a host with no shell
+  access, by adding it to the build command. Because Render's free-tier SQLite database does not
+  persist across redeploys, leave these env vars set permanently rather than removing them after
+  first use, so the account is recreated on every deploy, unless or until the project moves to a
+  persistent database.
 - Student and faculty IDs are generated automatically.
 - Added to the design: program, curriculum, statuses and guardian relationship on the
   student form; status on the faculty form; Edit buttons for subjects.
