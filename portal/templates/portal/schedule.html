@@ -1,0 +1,30 @@
+{% extends "portal/app.html" %}
+{% block title %}Schedule{% endblock %}
+{% block heading %}Class Schedule{% endblock %}
+{% block subheading %}Weekly academic timetable and assignments directory{% endblock %}
+{% block content %}
+<div class="card dark-card row between">
+  <div><h2>{{ term|default:"No current term" }}</h2><p>Course Evaluation Schedule &bull; {{ student.section }}</p></div>
+  <span class="chip gold-text">{{ units }} Units Enrolled</span>
+</div>
+<section class="card">
+  <span class="label">SUBJECT LEGEND</span>
+  <ul class="legend">
+    {% for m in legend %}<li class="c-{{ m.color }}"><i></i><b>{{ m.subject.code }}:</b> {{ m.subject.title }}</li>
+    {% empty %}<li>No classes scheduled.</li>{% endfor %}
+  </ul>
+</section>
+<div class="card scroll flush"><table class="timetable">
+  <thead><tr><th>TIME SLOT</th>{% for day in days %}<th>{{ day|upper }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr><th>{{ row.start|time:"h:i A" }} - {{ row.end|time:"h:i A" }}</th>
+    {% for cell in row.cells %}<td>
+      {% for m in cell %}<div class="slot c-{{ m.color }}"><b>{{ m.subject.code }}</b><span>{{ m.room }}</span><small>{{ m.start|time:"g:i" }}-{{ m.end|time:"g:i A" }}</small></div>
+      {% empty %}<div class="slot none">No Classes</div>{% endfor %}
+    </td>{% endfor %}</tr>
+  {% empty %}<tr><td colspan="7" class="empty">No classes scheduled.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

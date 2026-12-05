@@ -1,0 +1,49 @@
+{% extends "portal/about/base.html" %}
+{% block doc %}
+<section class="card">
+  <h2>Accounts and Sign-in</h2>
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>FEATURE</th><th>WHAT THE USER CAN DO</th><th>EXPECTED RESULT</th></tr></thead>
+    <tbody>
+      <tr><td><b>Student login</b></td><td>Enter a student ID or username and a password. Optionally tick Remember me.</td><td>The student dashboard opens. Wrong details show an error and nobody is logged in.</td></tr>
+      <tr><td><b>Guest access</b></td><td>Press Sign in as Guest.</td><td>Only public announcements can be opened.</td></tr>
+      <tr><td><b>Create account</b></td><td>Register with the full name and student ID already on the registrar's record, an email, a username and a strong password.</td><td>An account is created once. A name and ID that do not match, or an already registered record, is refused.</td></tr>
+      <tr><td><b>Student password reset</b></td><td>Ask for a 6-digit code, then enter it with a new password.</td><td>The password changes. The code works once and expires after 10 minutes.</td></tr>
+      <tr><td><b>Admin login and reset</b></td><td>Log in at the admin login page with an admin ID or username. Request a reset link if the password is forgotten.</td><td>The admin dashboard opens. A reset link works for 30 minutes. Student accounts are refused.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="card">
+  <h2>Student Side</h2>
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>FEATURE</th><th>WHAT THE USER CAN DO</th><th>EXPECTED RESULT</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dashboard</b></td><td>See the term, year level, units, GWA, today's classes and the latest announcements.</td><td>Figures match the student's own records.</td></tr>
+      <tr><td><b>Profile</b></td><td>View personal, academic and emergency details. Edit email, contact number, address and emergency contact.</td><td>Valid changes are saved. Invalid input is explained and nothing changes. Date of birth and gender are changed only by an administrator.</td></tr>
+      <tr><td><b>Academic Records</b></td><td>Choose an academic year and semester.</td><td>The grade sheet, semester GWA, cumulative GWA, batch standing and Dean's List status are shown. GWA is weighted by units.</td></tr>
+      <tr><td><b>Subjects and enrollment application</b></td><td>View enrolled subjects. If not yet enrolled, press Apply for Enrollment.</td><td>One application per term is sent to the registrar, and its status is shown.</td></tr>
+      <tr><td><b>Schedule</b></td><td>View the weekly timetable.</td><td>Classes appear on their day and time with room and subject legend.</td></tr>
+      <tr><td><b>Announcements</b></td><td>Filter by category, page through posts and download an attachment.</td><td>Only published posts meant for the reader are shown.</td></tr>
+      <tr><td><b>Settings</b></td><td>Change the password, theme, notification and privacy choices.</td><td>Choices are saved. A password changes only with the correct current password.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="card">
+  <h2>Administrator Side</h2>
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>FEATURE</th><th>WHAT THE USER CAN DO</th><th>EXPECTED RESULT</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dashboard</b></td><td>See totals, enrollment rate, recent activity and important notices.</td><td>Figures come from the current records.</td></tr>
+      <tr><td><b>Student Management</b></td><td>Search, filter, add and edit students, set their Student ID when adding, and upload a photo.</td><td>Complete, valid records are saved. Duplicate IDs, emails and people are refused.</td></tr>
+      <tr><td><b>Faculty Management</b></td><td>Search, filter, add and edit instructors, their status, subject load and photo.</td><td>Valid records are saved with an automatic faculty ID.</td></tr>
+      <tr><td><b>Courses</b></td><td>Add and edit subjects, units, year, semester and prerequisites, and enable or disable a subject.</td><td>Duplicate codes and prerequisite loops are refused.</td></tr>
+      <tr><td><b>Enrollment</b></td><td>Review, approve or reject applications.</td><td>Approval enrolls the student in the section's classes. Subjects with unmet prerequisites are skipped and listed.</td></tr>
+      <tr><td><b>Classes &amp; Grades</b></td><td>Set the current term, create classes, schedule meetings, add or remove students and enter grades.</td><td>Double-booked sections, instructors or rooms are refused. If one grade is invalid, none are saved.</td></tr>
+      <tr><td><b>Announcements</b></td><td>Create, edit, delete, draft or schedule posts with a category, priority, audience and one attachment.</td><td>Drafts and future posts stay hidden until published.</td></tr>
+      <tr><td><b>Reports</b></td><td>Generate the Student Roster, Grade Summary, Enrollment Statistics, Faculty Load, Dean's List and Academic Standing reports.</td><td>A CSV file is saved and can be downloaded. It keeps the data as it was when generated.</td></tr>
+      <tr><td><b>Settings</b></td><td>Change username, password, theme, alerts, two-factor login, auto-logout time and IP restriction.</td><td>Security choices apply to later requests. Changing the username or password needs the current password.</td></tr>
+      <tr><td><b>Admin Profile</b></td><td>View and edit details, and review recent logins and actions.</td><td>The profile and activity history reflect what was done.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

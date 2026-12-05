@@ -1,0 +1,23 @@
+{% extends "portal/base.html" %}
+{% load icons %}
+{% block title %}Verification code{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "portal/brand_panel.html" %}
+  <section class="auth-main">
+    {% include "portal/crest.html" with portal_name="BSIT ADMIN PORTAL" %}
+    <div class="auth-form">
+      <h1>VERIFY IT'S YOU</h1><p class="muted center">Enter the 6-digit code sent to your email</p>
+      {% include "portal/messages.html" %}
+      {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" novalidate>{% csrf_token %}
+        <label for="code">Authentication Code</label>
+        <div class="input">{% icon "key" %}<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+        <button class="btn gold block" type="submit">VERIFY</button>
+      </form>
+      <p class="center" style="margin-top:16px"><a href="{% url 'manage_login' %}">Back to login</a></p>
+    </div>
+    <div class="auth-foot"><small>&copy; 2026 Failano University. All rights reserved.</small></div>
+  </section>
+</div>
+{% endblock %}

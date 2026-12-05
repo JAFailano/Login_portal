@@ -1,0 +1,42 @@
+{% extends "portal/about/base.html" %}
+{% block doc %}
+<section class="card">
+  <h2>What the System Covers</h2>
+  <ul>
+    <li>Student, faculty and subject records for the BSIT program.</li>
+    <li>Enrollment applications by section, with prerequisite checking.</li>
+    <li>Terms, classes, class schedules and midterm and final grades.</li>
+    <li>GWA, Dean's List and academic standing calculations.</li>
+    <li>Announcements, CSV reports, account security and activity history.</li>
+    <li>Three kinds of access: student, administrator and guest.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>Not Covered</h2>
+  <ul>
+    <li>Tuition, payments and billing.</li>
+    <li>Attendance, online classes, assignments and examinations.</li>
+    <li>Requests for official documents such as transcripts or certificates.</li>
+    <li>Programs other than BSIT.</li>
+    <li>Login accounts for faculty or other staff.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>Known Limitations</h2>
+  <ul>
+    <li>It runs on one computer with an SQLite database and development settings. It has not been deployed to the internet.</li>
+    <li>No email service is connected. Reset codes, login codes and alerts are printed in the server terminal.</li>
+    <li>No SMS service is connected. The SMS switch only saves the choice.</li>
+    <li>English (Philippines) is the only language.</li>
+    <li>The Profile Visibility and Adviser Academic Access switches only save the choice.</li>
+    <li>Posts aimed only at faculty or staff cannot be read by them, because they have no accounts.</li>
+    <li>Students apply for their whole section. They cannot pick subjects one by one.</li>
+    <li>Grades are 1.00 to 3.00 or 5.00. Incomplete and dropped marks are not supported.</li>
+    <li>Students, faculty and subjects cannot be deleted. Change the status or disable the subject.</li>
+    <li>Graduation rate shows N/A because graduation records are not kept.</li>
+    <li>Reports are CSV files only, and each announcement holds one attachment.</li>
+    <li>Pages adjust to small screens, but speed under many users has not been tested.</li>
+    <li>The Terms and Privacy text on the registration page is a short sample.</li>
+  </ul>
+</section>
+{% endblock %}

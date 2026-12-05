@@ -1,0 +1,50 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}{{ offering.subject.code }} {{ offering.section }}{% endblock %}
+{% block heading %}{{ offering.subject.code }} &bull; {{ offering.section }}{% endblock %}
+{% block subheading %}{{ offering.subject.title }} &bull; {{ offering.instructor }} &bull; {{ offering.term }}{% endblock %}
+{% block actions %}<a class="btn outline" href="{% url 'manage_class_edit' offering.pk %}">Change Instructor</a>{% endblock %}
+{% block content %}
+<p style="margin-bottom:16px"><a href="{% url 'manage_classes' %}?term={{ offering.term.pk }}">&larr; All classes</a></p>
+<section class="card">
+  <h2>Schedule</h2>
+  {% for m in meetings %}
+  <form method="post" class="row between" style="margin-bottom:8px">{% csrf_token %}
+    <input type="hidden" name="meeting" value="{{ m.pk }}">
+    <span><b>{{ m.get_day_display }}</b> {{ m.start|time:"h:i A" }} - {{ m.end|time:"h:i A" }} &bull; {{ m.room }}{% if m.building %}, {{ m.building }}{% endif %}</span>
+    <button class="btn small reject" type="submit" name="action" value="remove_meeting">Remove</button>
+  </form>
+  {% empty %}<small>No meeting times yet.</small>{% endfor %}
+  <hr>
+  <form method="post" novalidate>{% csrf_token %}
+    {% for e in meeting_form.non_field_errors %}<div class="alert error" role="alert">{{ e }}</div>{% endfor %}
+    <div class="three">{% for field in meeting_form %}<div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+      {% for e in field.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>{% endfor %}</div>
+    <div class="row end"><button class="btn outline" type="submit" name="action" value="meeting">Add Meeting</button></div>
+  </form>
+</section>
+<section class="card">
+  <h2>Grade Sheet</h2>
+  <small>Passing grades are 1.00 to 3.00. Use 5.00 for failed. Leave blank if not graded yet.</small>
+  <form method="post" id="grades" novalidate>{% csrf_token %}<input type="hidden" name="action" value="grades"></form>
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>STUDENT ID</th><th>FULL NAME</th><th>MIDTERM</th><th>FINAL GRADE</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr><td class="code">{{ r.student.student_id }}</td><td>{{ r.student.full_name }}{% if r.error %}<p class="err">{{ r.error }}</p>{% endif %}</td>
+        <td><input class="grade" form="grades" name="midterm_{{ r.pk }}" value="{{ r.midterm_text }}" inputmode="decimal" aria-label="Midterm for {{ r.student.full_name }}"></td>
+        <td><input class="grade" form="grades" name="final_{{ r.pk }}" value="{{ r.final_text }}" inputmode="decimal" aria-label="Final for {{ r.student.full_name }}"></td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="enrollment" value="{{ r.pk }}">
+          <button class="btn small plain" type="submit" name="action" value="remove_student">Remove</button></form></td></tr>
+    {% empty %}<tr><td colspan="5" class="empty">No students in this class yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if rows %}<div class="row end"><button class="btn gold" type="submit" form="grades">Save Grades</button></div>{% endif %}
+</section>
+<form method="post" class="card row toolbar">{% csrf_token %}
+  <b class="grow">Add a student</b>
+  <select name="student" aria-label="Student"><option value="">Select student</option>
+    {% for s in others %}<option value="{{ s.pk }}">{{ s.student_id }} {{ s.full_name }}</option>{% endfor %}</select>
+  <label class="check"><input type="checkbox" name="override"> Override prerequisites</label>
+  <button class="btn outline" type="submit" name="action" value="add_student">Add</button>
+</form>
+{% if not rows %}<form method="post" class="row end">{% csrf_token %}
+  <button class="btn reject" type="submit" name="action" value="delete_class">Delete Class</button></form>{% endif %}
+{% endblock %}

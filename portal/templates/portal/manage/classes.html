@@ -1,0 +1,30 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}Classes &amp; Grades{% endblock %}
+{% block heading %}Classes &amp; Grades{% endblock %}
+{% block subheading %}Set the term, schedule classes, and record grades{% endblock %}
+{% block actions %}<a class="btn gold" href="{% url 'manage_class_add' %}">+ Add New Class</a>{% endblock %}
+{% block content %}
+<form method="get" class="card row toolbar">
+  <b class="grow">Showing classes for</b>
+  <select name="term" data-autosubmit aria-label="Term">
+    {% for t in terms %}<option value="{{ t.pk }}" {% if t.pk == term.pk %}selected{% endif %}>{{ t }}{% if t.is_current %} (current){% endif %}</option>{% empty %}<option value="">No terms yet</option>{% endfor %}
+  </select>
+  <noscript><button class="btn plain">Show</button></noscript>
+</form>
+<section class="card">
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>SECTION</th><th>CODE</th><th>SUBJECT</th><th>INSTRUCTOR</th><th>SCHEDULE</th><th>STUDENTS</th><th>ACTIONS</th></tr></thead>
+    <tbody>{% for c in rows %}
+      <tr><td>{{ c.section }}</td><td class="code">{{ c.subject.code }}</td><td>{{ c.subject.title }}</td><td>{{ c.instructor }}</td>
+        <td>{% for m in c.meetings.all %}<small>{{ m.get_day_display|slice:":3" }} {{ m.start|time:"h:i A" }}-{{ m.end|time:"h:i A" }}</small>{% empty %}<small>Not set</small>{% endfor %}</td>
+        <td>{{ c.count }}</td><td><a class="btn outline small" href="{% url 'manage_class' c.pk %}">Open</a></td></tr>
+    {% empty %}<tr><td colspan="7" class="empty">No classes for this term yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<form method="post" action="{% url 'manage_term' %}" class="card row toolbar">{% csrf_token %}
+  <b class="grow">Start or switch the current term</b>
+  <label for="id_start_year">School year starts</label>{{ term_form.start_year }}
+  {{ term_form.semester }}
+  <button class="btn outline" type="submit">Make Current</button>
+</form>
+{% endblock %}

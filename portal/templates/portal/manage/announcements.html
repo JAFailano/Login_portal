@@ -1,0 +1,25 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block heading %}Announcements Management{% endblock %}
+{% block subheading %}Create, edit, and publish department announcements{% endblock %}
+{% block actions %}<a class="btn gold" href="{% url 'manage_post_add' %}">+ Create New Announcement</a>{% endblock %}
+{% block content %}
+<nav class="tabs">
+  <a href="?" class="{% if not tab %}on{% endif %}">All</a>
+  <a href="?status=published" class="{% if tab == 'published' %}on{% endif %}">Published ({{ published }})</a>
+  <a href="?status=drafts" class="{% if tab == 'drafts' %}on{% endif %}">Drafts ({{ drafts }})</a>
+  <a href="?status=scheduled" class="{% if tab == 'scheduled' %}on{% endif %}">Scheduled ({{ scheduled }})</a>
+</nav>
+{% for post in page %}
+<article class="card line">
+  <div class="grow">
+    <div class="row"><span class="badge {{ post.label|lower }}">{{ post.label }}</span><b>{{ post.title }}</b></div>
+    <small>By: {{ post.department }} &bull; {% if post.status == "DRAFT" %}Published: Pending Publish{% elif post.status == "SCHEDULED" %}Publishes: {{ post.published_at|date:"M d, Y h:i A" }}{% else %}Published: {{ post.published_at|date:"M d, Y" }}{% endif %}</small>
+  </div>
+  <span class="badge {% if post.status == 'PUBLISHED' %}green{% elif post.status == 'DRAFT' %}draft{% endif %}">{{ post.status }}</span>
+  <a class="btn outline small" href="{% url 'manage_post_edit' post.pk %}">Edit</a>
+  <a class="btn reject small" href="{% url 'manage_post_delete' post.pk %}">Delete</a>
+</article>
+{% empty %}<div class="card empty">No announcements here.</div>{% endfor %}
+{% include "portal/manage/pager.html" with noun="announcements" %}
+{% endblock %}

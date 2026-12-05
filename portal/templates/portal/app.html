@@ -1,0 +1,51 @@
+{% extends "portal/base.html" %}
+{% load static icons %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="crest">{% icon "school" 24 %}</span>
+      <span><b>FAILANO UNIV.</b><small>BSIT STUDENT PORTAL</small></span></div>
+    <nav>
+      {% if student %}
+      <a href="{% url 'dashboard' %}" class="{% if active == 'dashboard' %}on{% endif %}">{% icon "grid" %}Dashboard</a>
+      <a href="{% url 'profile' %}" class="{% if active == 'profile' %}on{% endif %}">{% icon "user" %}Profile</a>
+      <a href="{% url 'records' %}" class="{% if active == 'records' %}on{% endif %}">{% icon "book" %}Academic Records</a>
+      <a href="{% url 'subjects' %}" class="{% if active == 'subjects' %}on{% endif %}">{% icon "layers" %}Subjects</a>
+      <a href="{% url 'schedule' %}" class="{% if active == 'schedule' %}on{% endif %}">{% icon "calendar" %}Schedule</a>
+      {% endif %}
+      <a href="{% url 'announcements' %}" class="{% if active == 'announcements' %}on{% endif %}">{% icon "bell" %}Announcements</a>
+      {% if student %}
+      <a href="{% url 'settings' %}" class="{% if active == 'settings' %}on{% endif %}">{% icon "settings" %}Settings</a>
+      {% endif %}
+      <a href="{% url 'about' %}">{% icon "book" %}Documentation</a>
+    </nav>
+    <form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}
+      <button type="submit">{% icon "logout" %}{% if is_guest %}Exit guest{% else %}Logout{% endif %}</button>
+    </form>
+  </aside>
+  <main>
+    <header class="top">
+      <div><h1>{% block heading %}{% endblock %}</h1><p>{% block subheading %}{% endblock %}</p></div>
+      {% if student %}
+      <div class="actions">
+        <a class="bell" href="{% url 'announcements' %}" aria-label="Announcements, {{ unread }} new">
+          {% icon "bell" 20 %}{% if unread %}<span>{{ unread }}</span>{% endif %}</a>
+        <details class="menu">
+          <summary aria-label="Account menu">
+            {% if student.photo %}<img class="avatar" src="{% url 'photo' 'student' student.pk %}" alt="">
+            {% elif student.avatar %}<img class="avatar" src="{% static 'portal/'|add:student.avatar %}" alt="">
+            {% else %}<span class="avatar">{{ student.initials }}</span>{% endif %}
+            {% icon "chevron" 14 %}
+          </summary>
+          <div><a href="{% url 'profile' %}">My profile</a><a href="{% url 'settings' %}">Settings</a></div>
+        </details>
+      </div>
+      {% endif %}
+    </header>
+    {% include "portal/messages.html" %}
+    {% block content %}{% endblock %}
+    <footer><span>&copy; 2026 Failano University. All rights reserved.</span>
+      <b>Building better tomorrows through knowledge.</b></footer>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "portal/base.html" %}
+{% block title %}New password{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "portal/brand_panel.html" %}
+  <section class="auth-main">
+    {% include "portal/crest.html" with portal_name="BSIT ADMIN PORTAL" %}
+    <div class="auth-form">
+      {% if validlink %}
+      <h1>NEW PASSWORD</h1><p class="muted center">At least 8 characters with an uppercase letter, a number and one of !@#$%</p>
+      <form method="post" novalidate>{% csrf_token %}
+        <label for="id_new_password1">New Password</label>{{ form.new_password1 }}
+        {% for e in form.new_password1.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="id_new_password2">Confirm Password</label>{{ form.new_password2 }}
+        {% for e in form.new_password2.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <button class="btn gold block" type="submit">SAVE PASSWORD</button>
+      </form>
+      {% else %}
+      <h1>LINK EXPIRED</h1><p class="muted center">This reset link is invalid or was already used.</p>
+      <p class="center"><a href="{% url 'manage_forgot' %}">Request a new link</a></p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

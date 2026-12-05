@@ -1,0 +1,9 @@
+<div class="{% if field.name == 'address' %}full{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</label>
+  {% if field.name == "load" or field.name == "prerequisites" %}
+    <details class="picker" {% if field.errors %}open{% endif %}><summary>Select subjects (multi-select)</summary>
+      <div>{% for box in field %}<label class="check">{{ box.tag }} {{ box.choice_label }}</label>{% empty %}<small>No subjects yet.</small>{% endfor %}</div></details>
+    <div class="chips"></div>
+  {% else %}{{ field }}{% endif %}
+  {% for e in field.errors %}<p class="err">{{ e }}</p>{% endfor %}
+</div>

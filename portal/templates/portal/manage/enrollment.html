@@ -1,0 +1,35 @@
+{% extends "portal/manage/base.html" %}
+{% load icons %}
+{% block title %}Enrollment{% endblock %}
+{% block heading %}Enrollment Management{% endblock %}
+{% block subheading %}Monitor, validate, and manage student registration protocols{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="card"><span class="label">TOTAL ENROLLED</span><i class="dot green">{% icon "user" %}</i><b>{{ enrolled }}</b><small>Verified BSIT enrollees</small></div>
+  <div class="card"><span class="label">PENDING APPLICATIONS</span><i class="dot gold">{% icon "users" %}</i><b>{{ pending }}</b><small>Awaiting admin sign-off</small></div>
+  <div class="card"><span class="label">APPROVED TODAY</span><i class="dot gold">{% icon "award" %}</i><b>{{ approved_today }}</b><small>Processed certifications</small></div>
+  <div class="card"><span class="label">ENROLLMENT RATE</span><i class="dot gold">{% icon "trend" %}</i><b>{{ rate }}</b><small>{% if term %}AY {{ term.year_label }}{% else %}No current term{% endif %}</small></div>
+</div>
+<nav class="tabs">
+  <a href="?" class="{% if not tab %}on{% endif %}">All Applications</a>
+  <a href="?status=PENDING" class="{% if tab == 'PENDING' %}on{% endif %}">Pending ({{ pending }})</a>
+  <a href="?status=APPROVED" class="{% if tab == 'APPROVED' %}on{% endif %}">Approved</a>
+  <a href="?status=REJECTED" class="{% if tab == 'REJECTED' %}on{% endif %}">Rejected</a>
+</nav>
+<section class="card">
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>STUDENT ID</th><th>FULL NAME</th><th>YEAR LEVEL</th><th>STATUS</th><th>DECISION ACTIONS</th></tr></thead>
+    <tbody>{% for a in page %}
+      <tr><td class="code">{{ a.student.student_id }}</td><td>{{ a.student.full_name }}</td><td>{{ a.student.year_label }}</td>
+        <td><span class="badge {% if a.status == 'APPROVED' %}green{% elif a.status == 'PENDING' %}notice{% elif a.status == 'REJECTED' %}urgent{% endif %}">{{ a.get_status_display|upper }}</span></td>
+        <td>{% if a.status == "PENDING" or a.status == "REVIEW" %}
+          <form method="post" action="{% url 'manage_decide' a.pk %}" class="row">{% csrf_token %}
+            <button class="btn small approve" type="submit" name="action" value="approve">Approve</button>
+            <button class="btn small reject" type="submit" name="action" value="reject">Reject</button>
+            {% if a.status == "PENDING" %}<button class="btn small plain" type="submit" name="action" value="review">Review</button>{% endif %}
+          </form>{% else %}<small>{{ a.decided_at|date:"M j, Y" }}</small>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="5" class="empty">No applications here.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "portal/manage/pager.html" with noun="applications" %}
+</section>
+{% endblock %}

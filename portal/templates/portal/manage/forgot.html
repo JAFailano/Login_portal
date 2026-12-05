@@ -1,0 +1,23 @@
+{% extends "portal/base.html" %}
+{% load icons %}
+{% block title %}Forgot password{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "portal/brand_panel.html" %}
+  <section class="auth-main">
+    {% include "portal/crest.html" with portal_name="BSIT ADMIN PORTAL" %}
+    <div class="auth-form">
+      <h1>FORGOT PASSWORD</h1><p class="muted center">Enter your registered Admin ID or Email Address to receive a password reset link</p>
+      {% include "portal/messages.html" %}
+      <form method="post" novalidate>{% csrf_token %}
+        <label for="identifier">Admin ID / Email Address</label>
+        <div class="input">{% icon "user" %}<input id="identifier" name="identifier" placeholder="Enter your Admin ID or email"></div>
+        {% if error %}<p class="err">{{ error }}</p>{% endif %}
+        <button class="btn gold block" type="submit">SEND RESET LINK</button>
+      </form>
+      <p class="center" style="margin-top:20px"><a href="{% url 'manage_login' %}">Back to Login</a></p>
+    </div>
+    <div class="auth-foot"><small>&copy; 2026 Failano University. All rights reserved.</small></div>
+  </section>
+</div>
+{% endblock %}

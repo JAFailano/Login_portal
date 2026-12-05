@@ -1,0 +1,21 @@
+{% extends "portal/base.html" %}
+{% load icons %}
+{% block title %}Documentation{% endblock %}
+{% block body %}
+<main class="docs">
+  <header class="row between">
+    <div class="row"><span class="crest">{% icon "school" 24 %}</span>
+      <div><h1>System Documentation</h1><small>Failano University &bull; BSIT Student Portal</small></div></div>
+    <a class="btn plain" href="{% if user.is_staff %}{% url 'manage_dashboard' %}{% elif student %}{% url 'dashboard' %}{% elif is_guest %}{% url 'announcements' %}{% else %}{% url 'login' %}{% endif %}">Back to portal</a>
+  </header>
+  <nav class="tabs">
+    <a href="{% url 'about' %}" class="{% if page == 'introduction' %}on{% endif %}">Introduction</a>
+    <a href="{% url 'about_functions' %}" class="{% if page == 'functionalities' %}on{% endif %}">System Functionalities</a>
+    <a href="{% url 'about_scope' %}" class="{% if page == 'scope' %}on{% endif %}">Scope and Limitations</a>
+    <a href="{% url 'about_prompts' %}" class="{% if page == 'prompts' %}on{% endif %}">AI Prompt Provided</a>
+  </nav>
+  {% block doc %}{% endblock %}
+  <footer><span>&copy; 2026 Failano University. All rights reserved.</span>
+    <b>Building better tomorrows through knowledge.</b></footer>
+</main>
+{% endblock %}

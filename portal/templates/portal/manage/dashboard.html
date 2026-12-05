@@ -1,0 +1,32 @@
+{% extends "portal/manage/base.html" %}
+{% load icons richtext %}
+{% block title %}Admin dashboard{% endblock %}
+{% block heading %}Welcome back, Admin! 👋{% endblock %}
+{% block subheading %}{{ admin_profile.full_name|default:user.username }} &bull; Portal Administrator{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="card"><span class="label">TOTAL STUDENTS</span><i class="dot green">{% icon "user" %}</i><b>{{ students }}</b><small>BSIT Registered Enrollees</small></div>
+  <div class="card"><span class="label">TOTAL FACULTY</span><i class="dot gold">{% icon "users" %}</i><b>{{ faculty }}</b><small>IT Instructors &amp; Professors</small></div>
+  <div class="card"><span class="label">ACTIVE COURSES</span><i class="dot blue">{% icon "code" %}</i><b>{{ courses }}</b><small>IT Curriculum Subjects</small></div>
+  <div class="card"><span class="label">ENROLLMENT RATE</span><i class="dot gold">{% icon "award" %}</i><b>{{ rate }}</b><small>{% if term %}AY {{ term.year_label }} Phase{% else %}No current term{% endif %}</small></div>
+</div>
+<h2>Administrator Directories</h2>
+<div class="quick">
+  <a class="card" href="{% url 'manage_students' %}"><i>{% icon "user" 20 %}</i><span><b>Student Management</b><small>View, add, or edit student records</small></span></a>
+  <a class="card" href="{% url 'manage_faculty' %}"><i>{% icon "users" 20 %}</i><span><b>Faculty Management</b><small>Manage instructor list and load</small></span></a>
+  <a class="card" href="{% url 'manage_courses' %}"><i>{% icon "code" 20 %}</i><span><b>Course Management</b><small>Configure curriculum &amp; pre-requisites</small></span></a>
+  <a class="card" href="{% url 'manage_enrollment' %}"><i>{% icon "award" 20 %}</i><span><b>Enrollment Hub</b><small>Process enrollees and status changes</small></span></a>
+  <a class="card" href="{% url 'manage_announcements' %}"><i>{% icon "bell" 20 %}</i><span><b>Announcements</b><small>Publish college notifications</small></span></a>
+  <a class="card" href="{% url 'manage_reports' %}"><i>{% icon "trend" 20 %}</i><span><b>Reports</b><small>View analytics and GWA distributions</small></span></a>
+</div>
+<div class="split even">
+  <section><div class="section-head"><h2>Recent Department Activity</h2></div>
+    {% for item in activity %}<div class="card"><b>{{ item.message }}</b><small>{{ item.created_at|timesince }} ago &bull; {{ item.category }}</small></div>
+    {% empty %}<div class="card empty">No activity recorded yet.</div>{% endfor %}
+  </section>
+  <section><div class="section-head"><h2>System Alerts &amp; Critical Notices</h2></div>
+    {% for post in alerts %}<div class="card news"><div class="row"><span class="badge {{ post.label|lower }}">{{ post.label }}</span><b class="grow">{{ post.title }}</b><small>{{ post.published_at|date:"M j" }}</small></div><p>{{ post.body|plaintext|truncatechars:140 }}</p></div>
+    {% empty %}<div class="card empty">No critical notices.</div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

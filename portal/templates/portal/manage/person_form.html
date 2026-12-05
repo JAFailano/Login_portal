@@ -1,0 +1,29 @@
+{% extends "portal/manage/base.html" %}
+{% load icons %}
+{% block title %}{% if editing %}Edit{% else %}Add New{% endif %} {{ kind }}{% endblock %}
+{% block heading %}{% if editing %}Edit{% else %}Add New{% endif %} {{ kind }}{% endblock %}
+{% block subheading %}{% if kind == "Student" %}Register a new student record to Failano University Database{% else %}Register a new academic instructor and load profile{% endif %}{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.{% for e in form.non_field_errors %} {{ e }}{% endfor %}</div>{% endif %}
+  <div class="split">
+    <section class="card">
+      <h2>{{ card }}</h2>
+      <div class="three">
+        {% if editing or kind != "Student" %}<div><label>{{ kind }} ID</label><input value="{{ code }}" readonly></div>{% endif %}
+        {% for field in form %}{% if field.name != "photo" %}{% include "portal/manage/field.html" %}{% endif %}{% endfor %}
+      </div>
+      <hr>
+      <div class="row end"><a class="btn plain" href="{% url back %}">Cancel</a><button class="btn gold" type="submit">Save {{ kind }}</button></div>
+    </section>
+    <section class="card">
+      <h2>{{ kind }} Image</h2>
+      <label class="upload">
+        {% if record.photo %}<img src="{% url 'photo' photo_kind record.pk %}" alt="Current photo">{% else %}{% icon "user" 36 %}{% endif %}
+        <b>Upload Profile Photo</b><small>JPG, PNG up to 5MB</small>{{ form.photo }}</label>
+      {% for e in form.photo.errors %}<p class="err">{{ e }}</p>{% endfor %}
+      <p class="hint">{{ photo_note }}</p>
+    </section>
+  </div>
+</form>
+{% endblock %}

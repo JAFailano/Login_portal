@@ -1,0 +1,28 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}Student Management{% endblock %}
+{% block heading %}Student Management{% endblock %}
+{% block subheading %}View, manage, and update Failano University student records{% endblock %}
+{% block actions %}<a class="btn gold" href="{% url 'manage_student_add' %}">+ Add New Student</a>{% endblock %}
+{% block content %}
+<form method="get" class="card row toolbar">
+  <input name="q" value="{{ q }}" placeholder="Search student name..." aria-label="Search students" class="search">
+  <select name="year" data-autosubmit aria-label="Year level"><option value="">Year Level</option>
+    {% for y in "1234" %}<option value="{{ y }}" {% if y == year|stringformat:"s" %}selected{% endif %}>Year {{ y }}</option>{% endfor %}</select>
+  <select name="section" data-autosubmit aria-label="Section"><option value="">Section</option>
+    {% for s in sections %}<option {% if s == section_name %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="status" data-autosubmit aria-label="Status"><option value="">Status</option>
+    {% for value, name in statuses %}<option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+  <button class="btn plain" type="submit">Search</button>
+</form>
+<section class="card">
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>STUDENT ID</th><th>FULL NAME</th><th>YEAR LEVEL</th><th>SECTION</th><th>GWA</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody>{% for s in page %}
+      <tr><td class="code">{{ s.student_id }}</td><td>{{ s.full_name }}</td><td>{{ s.year_label }}</td><td>{{ s.section|default:"-" }}</td><td><b>{{ s.gwa|default_if_none:"-" }}</b></td>
+        <td><span class="badge {% if s.enrollment_status == 'ACTIVE' %}green{% elif s.enrollment_status == 'LOA' %}notice{% else %}urgent{% endif %}">{{ s.enrollment_status }}</span></td>
+        <td><a class="btn outline small" href="{% url 'manage_student_edit' s.pk %}">Edit</a></td></tr>
+    {% empty %}<tr><td colspan="7" class="empty">No students match.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "portal/manage/pager.html" with noun="students" %}
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "portal/manage/base.html" %}
+{% load icons %}
+{% block title %}{% if editing %}Edit{% else %}Create{% endif %} announcement{% endblock %}
+{% block heading %}{% if editing %}Edit{% else %}Create New{% endif %} Announcement <span class="badge draft">{{ post_status }}</span>{% endblock %}
+{% block subheading %}Compose and publish a new announcement for the department{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.{% if form.upload.value or request.FILES %} Choose the attachment again.{% endif %}</div>{% endif %}
+  <label for="{{ form.title.id_for_label }}">Announcement Title <span class="req">*</span></label>{{ form.title }}
+  {% for e in form.title.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  <div class="two">
+    <div><label for="{{ form.label.id_for_label }}">Category <span class="req">*</span></label>{{ form.label }}
+      {% for e in form.label.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+    <div><label>Priority Level <span class="req">*</span></label>
+      <div class="choices">{% for choice in form.priority %}<label class="check">{{ choice.tag }} {{ choice.choice_label }}</label>{% endfor %}</div>
+      {% for e in form.priority.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+  </div>
+  <label>Target Audience <span class="req">*</span></label>
+  <div class="choices">{% for choice in form.audiences %}<label class="check">{{ choice.tag }} {{ choice.choice_label }}</label>{% endfor %}</div>
+  <small>"All" also includes guests. Faculty and staff have no portal accounts yet.</small>
+  {% for e in form.audiences.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  <label for="{{ form.body.id_for_label }}">Content / Body <span class="req">*</span></label>
+  <div class="editor" data-editor="{{ form.body.id_for_label }}">
+    <button type="button" data-wrap="**" aria-label="Bold"><b>B</b></button>
+    <button type="button" data-wrap="*" aria-label="Italic"><i>I</i></button>
+    <button type="button" data-wrap="__" aria-label="Underline"><u>U</u></button>
+    <button type="button" data-prefix="- " aria-label="Bulleted list">&bull; List</button>
+    <button type="button" data-insert="https://" aria-label="Insert link">Link</button>
+  </div>
+  {{ form.body }}
+  {% for e in form.body.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  <label for="{{ form.upload.id_for_label }}">Attachments</label>
+  <div class="upload dropzone">
+    <b>Click to upload or drag and drop a file here</b><small>PNG, JPG, PDF or DOCX up to 10MB</small>
+    {{ form.upload }}
+  </div>
+  {% for e in form.upload.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  {% if current.attachment %}<p class="hint">Attached now: <a href="{% url 'attachment' current.pk %}">{{ current.attachment_name }}</a></p>
+    <label class="check">{{ form.remove_attachment }} Remove the attached file</label>{% endif %}
+  <label class="setting"><div><b>Schedule for Later</b><small>Set a specific future date and time to publish this announcement</small></div>
+    <input type="checkbox" class="switch" name="schedule" data-shows="when" {% if form.schedule.value %}checked{% endif %}></label>
+  <div class="two" id="when">
+    <div><label for="{{ form.publish_date.id_for_label }}">Publish Date</label>{{ form.publish_date }}
+      {% for e in form.publish_date.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+    <div><label for="{{ form.publish_time.id_for_label }}">Publish Time</label>{{ form.publish_time }}
+      {% for e in form.publish_time.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+  </div>
+  <hr>
+  <div class="row between">
+    <a class="btn plain" href="{% url 'manage_announcements' %}">Cancel</a>
+    <div class="row"><button class="btn outline" type="submit" name="intent" value="draft">Save as Draft</button>
+      <button class="btn gold" type="submit" name="intent" value="publish">Publish Announcement</button></div>
+  </div>
+</form>
+{% endblock %}

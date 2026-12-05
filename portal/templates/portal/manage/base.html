@@ -1,0 +1,41 @@
+{% extends "portal/base.html" %}
+{% load static icons %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="crest">{% icon "school" 24 %}</span>
+      <span><b>FAILANO UNIV.</b><small>BSIT ADMIN PORTAL</small></span></div>
+    <nav>
+      <a href="{% url 'manage_dashboard' %}" class="{% if section == 'dashboard' %}on{% endif %}">{% icon "grid" %}Dashboard</a>
+      <a href="{% url 'manage_students' %}" class="{% if section == 'students' %}on{% endif %}">{% icon "user" %}Student Management</a>
+      <a href="{% url 'manage_faculty' %}" class="{% if section == 'faculty' %}on{% endif %}">{% icon "users" %}Faculty Management</a>
+      <a href="{% url 'manage_courses' %}" class="{% if section == 'courses' %}on{% endif %}">{% icon "code" %}Courses</a>
+      <a href="{% url 'manage_enrollment' %}" class="{% if section == 'enrollment' %}on{% endif %}">{% icon "award" %}Enrollment</a>
+      <a href="{% url 'manage_classes' %}" class="{% if section == 'classes' %}on{% endif %}">{% icon "calendar" %}Classes &amp; Grades</a>
+      <a href="{% url 'manage_announcements' %}" class="{% if section == 'announcements' %}on{% endif %}">{% icon "bell" %}Announcements</a>
+      <a href="{% url 'manage_reports' %}" class="{% if section == 'reports' %}on{% endif %}">{% icon "trend" %}Reports</a>
+      <a href="{% url 'manage_settings' %}" class="{% if section == 'settings' %}on{% endif %}">{% icon "settings" %}Settings</a>
+      <a href="{% url 'about' %}">{% icon "book" %}Documentation</a>
+    </nav>
+    <form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}
+      <button type="submit">{% icon "logout" %}Logout</button></form>
+  </aside>
+  <main>
+    <header class="top">
+      <div><h1>{% block heading %}{% endblock %}</h1><p>{% block subheading %}{% endblock %}</p></div>
+      <div class="actions">{% block actions %}{% endblock %}
+        <a class="bell" href="{% url 'manage_enrollment' %}?status=PENDING" aria-label="{{ admin_pending }} pending applications">
+          {% icon "bell" 20 %}{% if admin_pending %}<span>{{ admin_pending }}</span>{% endif %}</a>
+        <a href="{% url 'manage_profile' %}" aria-label="My admin profile">
+          {% if admin_profile.photo %}<img class="avatar" src="{% url 'photo' 'admin' admin_profile.pk %}" alt="">
+          {% elif admin_profile.admin_id == "ADM-2025-001" %}<img class="avatar" src="{% static 'portal/avatar-admin.png' %}" alt="">
+          {% else %}<span class="avatar">{{ user.username|slice:":2"|upper }}</span>{% endif %}</a>
+      </div>
+    </header>
+    {% include "portal/messages.html" %}
+    {% block content %}{% endblock %}
+    <footer><span>&copy; 2026 Failano University. All rights reserved.</span>
+      <b>Building better tomorrows through knowledge.</b></footer>
+  </main>
+</div>
+{% endblock %}

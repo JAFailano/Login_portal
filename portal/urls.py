@@ -1,0 +1,62 @@
+from django.urls import path
+
+from . import docs_views as docs
+from . import enrollment_views as enroll
+from . import manage_views as manage
+from . import system_views as system
+from . import views
+
+urlpatterns = [
+    path("", views.login_view, name="login"),
+    path("guest/", views.guest_view, name="guest"),
+    path("register/", views.register_view, name="register"),
+    path("reset-password/", views.reset_view, name="reset"),
+    path("logout/", views.logout_view, name="logout"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("profile/", views.profile, name="profile"),
+    path("profile/edit/", views.profile_edit, name="profile_edit"),
+    path("records/", views.records, name="records"),
+    path("subjects/", views.subjects, name="subjects"),
+    path("subjects/apply/", views.apply_enrollment, name="apply_enrollment"),
+    path("schedule/", views.schedule, name="schedule"),
+    path("announcements/", views.announcements, name="announcements"),
+    path("settings/", views.settings_view, name="settings"),
+    path("photo/<str:kind>/<int:pk>/", manage.photo, name="photo"),
+
+    path("manage/login/", manage.login_view, name="manage_login"),
+    path("manage/forgot-password/", manage.forgot_password, name="manage_forgot"),
+    path("manage/reset/<uidb64>/<token>/", manage.ResetConfirm.as_view(), name="manage_reset"),
+    path("manage/", manage.dashboard, name="manage_dashboard"),
+    path("manage/students/", manage.students, name="manage_students"),
+    path("manage/students/add/", manage.student_form, name="manage_student_add"),
+    path("manage/students/<int:pk>/", manage.student_form, name="manage_student_edit"),
+    path("manage/faculty/", manage.faculty_list, name="manage_faculty"),
+    path("manage/faculty/add/", manage.faculty_form, name="manage_faculty_add"),
+    path("manage/faculty/<int:pk>/", manage.faculty_form, name="manage_faculty_edit"),
+    path("manage/courses/", manage.courses, name="manage_courses"),
+    path("manage/courses/add/", manage.course_form, name="manage_course_add"),
+    path("manage/courses/<int:pk>/", manage.course_form, name="manage_course_edit"),
+    path("manage/enrollment/", enroll.applications, name="manage_enrollment"),
+    path("manage/enrollment/<int:pk>/", enroll.decide, name="manage_decide"),
+    path("manage/classes/", enroll.classes, name="manage_classes"),
+    path("manage/classes/term/", enroll.term_save, name="manage_term"),
+    path("manage/classes/add/", enroll.class_form, name="manage_class_add"),
+    path("manage/classes/<int:pk>/", enroll.class_detail, name="manage_class"),
+    path("manage/classes/<int:pk>/edit/", enroll.class_form, name="manage_class_edit"),
+    path("about/", docs.introduction, name="about"),
+    path("about/functionalities/", docs.functionalities, name="about_functions"),
+    path("about/scope/", docs.scope, name="about_scope"),
+    path("about/ai-prompts/", docs.prompts, name="about_prompts"),
+    path("manage/verify/", manage.verify, name="manage_verify"),
+    path("manage/announcements/", system.announcements, name="manage_announcements"),
+    path("manage/announcements/add/", system.announcement_form, name="manage_post_add"),
+    path("manage/announcements/<int:pk>/", system.announcement_form, name="manage_post_edit"),
+    path("manage/announcements/<int:pk>/delete/", system.announcement_delete,
+         name="manage_post_delete"),
+    path("attachments/<int:pk>/", system.attachment, name="attachment"),
+    path("manage/reports/", system.reports_page, name="manage_reports"),
+    path("manage/reports/<int:pk>/", system.report_download, name="manage_report"),
+    path("manage/settings/", system.settings_page, name="manage_settings"),
+    path("manage/profile/", system.profile, name="manage_profile"),
+    path("manage/profile/edit/", system.profile_edit, name="manage_profile_edit"),
+]

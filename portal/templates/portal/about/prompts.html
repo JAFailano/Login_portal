@@ -1,0 +1,13 @@
+{% extends "portal/about/base.html" %}
+{% block doc %}
+<section class="card">
+  <h2>AI Prompts Provided</h2>
+  <p>These prompts were given to Claude, an AI assistant by Anthropic, while building this system. They are listed in order with their original wording, spelling and line breaks. Attached files, screenshots and terminal output are described in the label above each prompt.</p>
+</section>
+{% for prompt in prompts %}
+<section class="card">
+  <b>Prompt {{ prompt.number }}</b>{% if prompt.note %}<small>{{ prompt.note }}</small>{% endif %}
+  <pre class="prompt">{{ prompt.text }}</pre>
+</section>
+{% endfor %}
+{% endblock %}

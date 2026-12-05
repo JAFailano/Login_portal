@@ -1,0 +1,42 @@
+{% extends "portal/app.html" %}
+{% load icons %}
+{% block title %}Academic Records{% endblock %}
+{% block heading %}Academic Records{% endblock %}
+{% block subheading %}Track your semester-by-semester course performance{% endblock %}
+{% block content %}
+<form method="get" class="card row between filter">
+  <div><h2>Select Term Evaluation</h2><small>Choose Academic Year and Semester to filter grades</small></div>
+  <div class="row">
+    <select name="year" aria-label="Academic year" data-autosubmit>
+      {% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>AY {{ y }} - {{ y|add:1 }}</option>{% endfor %}
+    </select>
+    <select name="semester" aria-label="Semester" class="purple" data-autosubmit>
+      {% for value, name in semesters %}<option value="{{ value }}" {% if value == semester %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn primary">Show</button></noscript>
+  </div>
+</form>
+<div class="split">
+  <section class="card">
+    <h2>Official Grades Sheet</h2>
+    <div class="scroll"><table class="grades">
+      <thead><tr><th>CODE</th><th>DESCRIPTION</th><th>UNITS</th><th>MIDTERM</th><th>FINAL GRADE</th><th>REMARKS</th></tr></thead>
+      <tbody>
+      {% for e in rows %}
+        <tr><td class="code">{{ e.offering.subject.code }}</td><td>{{ e.offering.subject.title }}</td><td>{{ e.offering.subject.units }}</td>
+          <td>{{ e.midterm|default_if_none:"-" }}</td><td><b>{{ e.final|default_if_none:"-" }}</b></td>
+          <td><span class="badge {% if e.remarks == 'PASSED' %}green{% elif e.remarks == 'FAILED' %}urgent{% else %}notice{% endif %}">{{ e.remarks }}</span></td></tr>
+      {% empty %}<tr><td colspan="6" class="empty">No records for this term.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  <section class="card">
+    <h2>Performance Summary</h2>
+    {% if deans_list %}<div class="deans">{% icon "award" 26 %}<b>DEAN'S LIST ELIGIBLE</b><small>Outstanding academic standing</small></div>{% endif %}
+    <div class="metric"><span class="label">SEMESTER GWA</span><b class="purple-text">{{ gwa|default_if_none:"N/A" }}</b>
+      {% if standing %}<small class="green-text">Top {{ standing }}% of {{ student.program_code }} Batch</small>{% endif %}</div>
+    <div class="metric"><span class="label">CUMULATIVE GWA (OVERALL)</span><b>{{ cumulative|default_if_none:"N/A" }}</b>
+      <small>Based on {{ term_count }} Semester{{ term_count|pluralize }}</small></div>
+  </section>
+</div>
+{% endblock %}

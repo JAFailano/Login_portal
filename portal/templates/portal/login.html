@@ -1,0 +1,34 @@
+{% extends "portal/base.html" %}
+{% load icons %}
+{% block title %}Login{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "portal/brand_panel.html" %}
+  <section class="auth-main">
+    {% include "portal/crest.html" %}
+    <div class="auth-form">
+      <h1>LOGIN</h1><p class="muted center">Enter your account credentials</p>
+      {% include "portal/messages.html" %}
+      {% for error in form.non_field_errors %}<div class="alert error" role="alert">{{ error }}</div>{% endfor %}
+      <form method="post" novalidate>{% csrf_token %}
+        <label for="identifier">Student ID / Username</label>
+        <div class="input">{% icon "user" %}<input id="identifier" name="identifier" value="{{ form.identifier.value|default:'' }}" placeholder="Enter your student ID or username" autocomplete="username"></div>
+        {% for e in form.identifier.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="password">Password</label>
+        <div class="input">{% icon "lock" %}<input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+        {% for e in form.password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <div class="row between">
+          <label class="check"><input type="checkbox" name="remember" {% if form.remember.value %}checked{% endif %}> Remember me</label>
+          <a href="{% url 'reset' %}">Forgot Password?</a>
+        </div>
+        <button class="btn primary block" type="submit">{% icon "lock" %}LOGIN</button>
+      </form>
+      <div class="or">OR</div>
+      <form method="post" action="{% url 'guest' %}">{% csrf_token %}
+        <button class="btn outline block" type="submit">{% icon "user" %}SIGN IN AS GUEST</button>
+      </form>
+    </div>
+    <div class="auth-foot"><a href="{% url 'about' %}">System Documentation</a><br>Don't have an account? <a href="{% url 'register' %}">Create an account</a><br><small>&copy; 2026 Failano University. All rights reserved.</small></div>
+  </section>
+</div>
+{% endblock %}

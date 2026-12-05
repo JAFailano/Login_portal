@@ -1,0 +1,54 @@
+{% extends "portal/manage/base.html" %}
+{% load icons %}
+{% block title %}System settings{% endblock %}
+{% block heading %}System Settings{% endblock %}
+{% block subheading %}Configure portal preferences and administrative options{% endblock %}
+{% block content %}
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.</div>{% endif %}
+  <div class="split even">
+    <div>
+      <section class="card">
+        <h2>Account Settings</h2>
+        <label for="id_username">Admin Username</label>{{ form.username }}
+        {% for e in form.username.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="current_password">Current Password</label>
+        <div class="input">{% icon "lock" %}<input id="current_password" type="password" name="current_password" autocomplete="current-password" placeholder="Needed to change username or password"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+        {% for e in form.current_password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="new_password">New Password</label>
+        <div class="input">{% icon "lock" %}<input id="new_password" type="password" name="new_password" autocomplete="new-password" placeholder="Enter new password"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+        {% for e in form.new_password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="confirm_password">Confirm Password</label>
+        <div class="input">{% icon "lock" %}<input id="confirm_password" type="password" name="confirm_password" autocomplete="new-password" placeholder="Confirm new password"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+        {% for e in form.confirm_password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+      </section>
+      <section class="card">
+        <h2>Display &amp; Language</h2>
+        <div class="setting"><b>Portal Theme Mode</b>
+          <div class="segmented">{% for value, name in form.fields.theme.choices %}<label><input type="radio" name="theme" value="{{ value }}" {% if form.theme.value == value %}checked{% endif %}><span>{{ name }}</span></label>{% endfor %}</div></div>
+        <label for="id_language">System Language</label>{{ form.language }}
+      </section>
+    </div>
+    <div>
+      <section class="card">
+        <h2>System Notifications</h2>
+        <label class="setting"><div><b>Email Alerts</b><small>Send department critical warnings to email</small></div><input type="checkbox" class="switch" name="email_alerts" {% if form.email_alerts.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>SMS Notifications</b><small>Preference only: no SMS service is connected</small></div><input type="checkbox" class="switch" name="sms_alerts" {% if form.sms_alerts.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>Enrollment Alerts</b><small>Notify on pending BSIT application batches</small></div><input type="checkbox" class="switch" name="enrollment_alerts" {% if form.enrollment_alerts.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>Grade Submission Alerts</b><small>Alert when final ratings are submitted</small></div><input type="checkbox" class="switch" name="grade_alerts" {% if form.grade_alerts.value %}checked{% endif %}></label>
+      </section>
+      <section class="card">
+        <h2>Security &amp; Access</h2>
+        <label class="setting"><div><b>Two-Factor Authentication</b><small>Email a code at every login</small></div><input type="checkbox" class="switch" name="two_factor" {% if form.two_factor.value %}checked{% endif %}></label>
+        {% for e in form.two_factor.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="id_auto_logout_minutes">Auto-Logout Timer</label>{{ form.auto_logout_minutes }}
+        {% for e in form.auto_logout_minutes.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label class="setting"><div><b>IP Restriction</b><small>Only allow designated institution IPs (this computer is always allowed)</small></div><input type="checkbox" class="switch" name="ip_restriction" data-shows="ips" {% if form.ip_restriction.value %}checked{% endif %}></label>
+        <div id="ips"><label for="id_allowed_ips">Allowed IP addresses</label>{{ form.allowed_ips }}
+          {% for e in form.allowed_ips.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+      </section>
+      <div class="row end"><a class="btn plain" href="{% url 'manage_settings' %}">Cancel Changes</a><button class="btn gold" type="submit">Save Settings</button></div>
+    </div>
+  </div>
+</form>
+{% endblock %}

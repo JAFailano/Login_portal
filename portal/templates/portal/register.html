@@ -1,0 +1,65 @@
+{% extends "portal/base.html" %}
+{% load icons %}
+{% block title %}Create an account{% endblock %}
+{% block body %}
+<div class="auth">
+  <section class="auth-side">
+    {% include "portal/crest.html" %}
+    <div class="building">{% icon "school" 150 %}</div>
+    <ul class="values">
+      <li><span>{% icon "award" 20 %}</span><div><b>Excellence</b><small>We provide quality education for a brighter future</small></div></li>
+      <li><span>{% icon "shield" 20 %}</span><div><b>Integrity</b><small>We build character and professionalism</small></div></li>
+      <li><span>{% icon "heart" 20 %}</span><div><b>Community</b><small>We grow together as one university</small></div></li>
+    </ul>
+    <small>Failano University &bull; College of Information Technology</small>
+  </section>
+  <section class="auth-main">
+    <div class="auth-form wide">
+      <p class="eyebrow">BSIT STUDENT REGISTRATION</p>
+      <h1 class="left">Create an account</h1>
+      <p class="muted">Fill in the information below to register</p>
+      {% for error in form.non_field_errors %}<div class="alert error" role="alert">{{ error }}</div>{% endfor %}
+      <form method="post" novalidate>{% csrf_token %}
+        <div class="two">
+          <div><label for="full_name">Full Name</label>
+            <div class="input">{% icon "user" %}<input id="full_name" name="full_name" value="{{ form.full_name.value|default:'' }}" placeholder="Enter your full name" maxlength="100"></div>
+            {% for e in form.full_name.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+          <div><label for="student_id">Student ID</label>
+            <div class="input">{% icon "card" %}<input id="student_id" name="student_id" value="{{ form.student_id.value|default:'' }}" placeholder="Enter your student ID" maxlength="20"></div>
+            {% for e in form.student_id.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+        </div>
+        <label for="email">Email Address</label>
+        <div class="input">{% icon "mail" %}<input id="email" type="email" name="email" value="{{ form.email.value|default:'' }}" placeholder="Enter your email address"></div>
+        {% for e in form.email.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="username">Username</label>
+        <div class="input">{% icon "at" %}<input id="username" name="username" value="{{ form.username.value|default:'' }}" placeholder="Choose a username" maxlength="30"></div>
+        {% for e in form.username.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <div class="two">
+          <div><label for="password">Password</label>
+            <div class="input">{% icon "lock" %}<input id="password" type="password" name="password" placeholder="Create password" data-rules="rules"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+            {% for e in form.password.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+          <div><label for="confirm">Confirm Password</label>
+            <div class="input">{% icon "lock" %}<input id="confirm" type="password" name="confirm" placeholder="Confirm password"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+            {% for e in form.confirm.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>
+        </div>
+        <div class="rules" id="rules"><b>Password must contain:</b><ul>
+          <li data-rule=".{8,}">At least 8 characters</li>
+          <li data-rule="[A-Z]">At least one uppercase letter</li>
+          <li data-rule="[0-9]">At least one numeric digit</li>
+          <li data-rule="[!@#$%]">At least one special character (!@#$%)</li>
+        </ul></div>
+        <label class="check"><input type="checkbox" name="agree" {% if form.agree.value %}checked{% endif %}> I agree to the <a href="#terms">Terms and Conditions</a> and <a href="#privacy">Privacy Policy</a></label>
+        {% for e in form.agree.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <div class="legal">
+          <h3 id="terms">Terms and Conditions</h3>
+          <p>By creating an account, you agree to our terms of service. You must be at least 18 years old to register. Please review the full terms before continuing.</p>
+          <h3 id="privacy">Privacy Policy</h3>
+          <p>We collect and process your personal data to provide our services. Your information is stored securely and used only for purposes described in our privacy policy.</p>
+        </div>
+        <button class="btn primary block" type="submit">{% icon "users" %}REGISTER ACCOUNT</button>
+      </form>
+    </div>
+    <div class="auth-foot">Already have an account? <a href="{% url 'login' %}">Back to login</a><br><small>&copy; 2026 Failano University. All rights reserved.</small></div>
+  </section>
+</div>
+{% endblock %}

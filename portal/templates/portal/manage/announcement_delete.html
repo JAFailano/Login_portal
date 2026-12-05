@@ -1,0 +1,10 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}Delete announcement{% endblock %}
+{% block heading %}Delete Announcement{% endblock %}
+{% block subheading %}This cannot be undone{% endblock %}
+{% block content %}
+<form method="post" class="card narrow">{% csrf_token %}
+  <p>Delete <b>{{ post.title }}</b>? Students will no longer see it.</p>
+  <div class="row end"><a class="btn plain" href="{% url 'manage_announcements' %}">Cancel</a><button class="btn reject" type="submit">Delete</button></div>
+</form>
+{% endblock %}

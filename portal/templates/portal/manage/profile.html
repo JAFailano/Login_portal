@@ -1,0 +1,41 @@
+{% extends "portal/manage/base.html" %}
+{% load static %}
+{% block title %}Admin profile{% endblock %}
+{% block heading %}Admin Profile{% endblock %}
+{% block subheading %}View and manage your administrator account details{% endblock %}
+{% block content %}
+<div class="split even">
+  <section class="card">
+    <div class="row between"><h2>Admin Information</h2><a class="btn gold small" href="{% url 'manage_profile_edit' %}">Edit Profile</a></div>
+    <div class="row">
+      {% if record.photo %}<img class="avatar big" src="{% url 'photo' 'admin' record.pk %}" alt="">
+      {% elif record.admin_id == "ADM-2025-001" %}<img class="avatar big" src="{% static 'portal/avatar-admin.png' %}" alt="">
+      {% else %}<span class="avatar big">{{ user.username|slice:":2"|upper }}</span>{% endif %}
+      <div><h3>{{ record.full_name }}</h3><small>Portal Administrator &bull; Active</small></div>
+    </div>
+    <dl class="info one">
+      <div><dt>ADMIN ID</dt><dd>{{ record.admin_id }}</dd></div>
+      <div><dt>EMAIL ADDRESS</dt><dd>{{ user.email|default:"Not set" }}</dd></div>
+      <div><dt>CONTACT NUMBER</dt><dd>{{ record.contact_number|default:"Not set" }}</dd></div>
+      <div><dt>COLLEGE DEPARTMENT</dt><dd>{{ record.department }}</dd></div>
+      <div><dt>OFFICIAL DESIGNATION</dt><dd>{{ record.designation|default:"Not set" }}</dd></div>
+      <div><dt>DATE APPOINTED</dt><dd>{{ record.date_appointed|date:"F j, Y"|default:"Not set" }}</dd></div>
+    </dl>
+  </section>
+  <div>
+    <section class="card">
+      <h2>Access &amp; Permissions</h2>
+      <dl class="info one"><div><dt>ASSIGNED ROLE</dt><dd>{{ role }}</dd></div>
+        <div><dt>SYSTEM AUTHORIZATION</dt><dd>{{ authorization }}</dd></div></dl>
+      <hr><b>Recent Logins &amp; Locations</b>
+      {% for item in logins %}<div class="row between log"><div><b>{{ item.created_at|date:"M j, Y" }} at {{ item.created_at|date:"h:i A" }}</b><small>{{ item.device }}</small></div><span class="purple-text">{{ item.ip|default:"Unknown" }}</span></div>
+      {% empty %}<small>No logins recorded yet.</small>{% endfor %}
+    </section>
+    <section class="card">
+      <h2>System Action Log</h2>
+      {% for item in actions %}<div class="log"><b>{{ item.message }}</b><small>{{ item.created_at|timesince }} ago</small></div>
+      {% empty %}<small>No actions recorded yet.</small>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

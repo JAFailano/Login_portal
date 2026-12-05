@@ -1,0 +1,48 @@
+{% extends "portal/app.html" %}
+{% load icons %}
+{% block title %}Settings{% endblock %}
+{% block heading %}Portal Settings{% endblock %}
+{% block subheading %}Configure password directories, notifications, and default preferences{% endblock %}
+{% block content %}
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.</div>{% endif %}
+  <div class="split">
+    <div>
+      <section class="card">
+        <h2>Account Credentials</h2>
+        <label for="username">PORTAL USERNAME</label><input id="username" value="{{ user.username }}" readonly>
+        <label for="current_password">CURRENT PASSWORD</label>
+        <div class="input"><input id="current_password" type="password" name="current_password" autocomplete="current-password" placeholder="Enter current password to change it"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+        {% for e in form.current_password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="new_password">NEW PASSWORD</label>
+        <input id="new_password" type="password" name="new_password" autocomplete="new-password" placeholder="Enter new secure password">
+        {% for e in form.new_password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+        <label for="confirm_password">CONFIRM NEW PASSWORD</label>
+        <input id="confirm_password" type="password" name="confirm_password" autocomplete="new-password" placeholder="Retype new secure password">
+        {% for e in form.confirm_password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+      </section>
+      <section class="card">
+        <h2>Display &amp; Language</h2>
+        <div class="setting"><div><b>Portal Theme Mode</b><small>Choose system layout visualization style</small></div>
+          <div class="segmented">{% for value, name in form.fields.theme.choices %}<label><input type="radio" name="theme" value="{{ value }}" {% if form.theme.value == value %}checked{% endif %}><span>{{ name }}</span></label>{% endfor %}</div></div>
+        <div class="setting"><div><b>System Language</b><small>Select preferred regional system display</small></div>{{ form.language }}</div>
+      </section>
+    </div>
+    <div>
+      <section class="card">
+        <h2>Notifications</h2>
+        <label class="setting"><div><b>Email Notifications</b><small>Grade alerts &amp; billing statements</small></div><input type="checkbox" class="switch" name="email_notifications" {% if form.email_notifications.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>SMS Notifications</b><small>Urgent announcements &amp; cancellations</small></div><input type="checkbox" class="switch" name="sms_notifications" {% if form.sms_notifications.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>Announcement Alerts</b><small>New posts from the BSIT department</small></div><input type="checkbox" class="switch" name="announcement_alerts" {% if form.announcement_alerts.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>Grade Release Alerts</b><small>Direct notifications for graded evaluations</small></div><input type="checkbox" class="switch" name="grade_alerts" {% if form.grade_alerts.value %}checked{% endif %}></label>
+      </section>
+      <section class="card">
+        <h2>Privacy &amp; Data</h2>
+        <label class="setting"><div><b>Profile Visibility</b><small>Allow other BSIT students to find you</small></div><input type="checkbox" class="switch" name="profile_visible" {% if form.profile_visible.value %}checked{% endif %}></label>
+        <label class="setting"><div><b>Adviser Academic Access</b><small>Share evaluation reports with your adviser</small></div><input type="checkbox" class="switch" name="adviser_access" {% if form.adviser_access.value %}checked{% endif %}></label>
+      </section>
+    </div>
+  </div>
+  <div class="row end"><a class="btn plain" href="{% url 'settings' %}">Cancel Changes</a><button class="btn gold" type="submit">Save New Preferences</button></div>
+</form>
+{% endblock %}

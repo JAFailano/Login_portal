@@ -1,0 +1,34 @@
+{% extends "portal/app.html" %}
+{% block title %}Subjects{% endblock %}
+{% block heading %}Enrolled Subjects{% endblock %}
+{% block subheading %}Your official program list &amp; class timetable for the current semester{% endblock %}
+{% block content %}
+<div class="card dark-card row between">
+  <div><h2 class="gold-text">{{ term|default:"No current term" }}</h2><p>Currently enrolled curriculum and class assignments</p></div>
+  <span class="chip">{{ units }} Total Units</span>
+</div>
+{% if application and not rows %}
+<div class="card"><b>Enrollment application: {{ application.get_status_display }}</b>
+  <small>{% if application.status == "REJECTED" %}You may apply again.{% elif application.status == "APPROVED" %}No classes were added. Please ask the registrar.{% else %}Please wait for the registrar's decision.{% endif %}</small></div>
+{% endif %}
+{% if can_apply %}
+<form method="post" action="{% url 'apply_enrollment' %}" class="card row between">{% csrf_token %}
+  <div><b>You are not enrolled this term yet</b><small>Apply for the classes of section {{ student.section }}.</small></div>
+  <button class="btn gold" type="submit">Apply for Enrollment</button>
+</form>
+{% endif %}
+<div class="subjects">
+  {% for e in rows %}
+  <article class="card">
+    <div class="row between"><b class="gold-text">{{ e.offering.subject.code }} &bull; {{ e.offering.subject.units }} UNITS</b>
+      <span class="badge green">{% if e.final is None %}ONGOING{% else %}COMPLETED{% endif %}</span></div>
+    <h3>{{ e.offering.subject.title }}</h3>
+    <small>{{ e.offering.instructor }}</small><hr>
+    {% for t in e.times %}
+      <b class="purple-text">{{ t.days }} &bull; {{ t.start|time:"h:i A" }} - {{ t.end|time:"h:i A" }}</b>
+      <small>{{ t.room }}{% if t.building %} &bull; {{ t.building }}{% endif %}</small>
+    {% empty %}<small>Schedule to be announced.</small>{% endfor %}
+  </article>
+  {% empty %}<div class="card empty">You have no enrolled subjects this term.</div>{% endfor %}
+</div>
+{% endblock %}

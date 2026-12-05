@@ -1,0 +1,12 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}Edit admin profile{% endblock %}
+{% block heading %}Edit Profile{% endblock %}
+{% block subheading %}Update your administrator details{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card narrow" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.</div>{% endif %}
+  {% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</label>{{ field }}
+    {% for e in field.errors %}<p class="err">{{ e }}</p>{% endfor %}{% endfor %}
+  <div class="row end"><a class="btn plain" href="{% url 'manage_profile' %}">Cancel</a><button class="btn gold" type="submit">Save Profile</button></div>
+</form>
+{% endblock %}

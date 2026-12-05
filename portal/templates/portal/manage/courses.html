@@ -1,0 +1,29 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}Courses{% endblock %}
+{% block heading %}Course &amp; Subject Management{% endblock %}
+{% block subheading %}Configure curriculum subjects, units, and strict pre-requisites{% endblock %}
+{% block actions %}<a class="btn gold" href="{% url 'manage_course_add' %}">+ Add New Course</a>{% endblock %}
+{% block content %}
+<form method="get" class="card row toolbar">
+  <input name="q" value="{{ q }}" placeholder="Search subject code or name..." aria-label="Search subjects" class="search">
+  <select name="year" data-autosubmit aria-label="Year level"><option value="">Year Level</option>
+    {% for y in "1234" %}<option value="{{ y }}" {% if y == year|stringformat:"s" %}selected{% endif %}>Year {{ y }}</option>{% endfor %}</select>
+  <select name="semester" data-autosubmit aria-label="Semester"><option value="">Semester</option>
+    <option value="1" {% if semester == 1 %}selected{% endif %}>1st Semester</option><option value="2" {% if semester == 2 %}selected{% endif %}>2nd Semester</option></select>
+  <select name="needs" data-autosubmit aria-label="Prerequisite status"><option value="">Prerequisite Status</option>
+    <option value="with" {% if needs == "with" %}selected{% endif %}>Has prerequisites</option><option value="none" {% if needs == "none" %}selected{% endif %}>None</option></select>
+  <button class="btn plain" type="submit">Search</button>
+</form>
+<section class="card">
+  <div class="scroll"><table class="grades">
+    <thead><tr><th>CODE</th><th>DESCRIPTION</th><th>UNITS</th><th>YEAR LEVEL</th><th>SEMESTER</th><th>PREREQUISITES</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody>{% for s in page %}
+      <tr><td class="code">{{ s.code }}</td><td>{{ s.title }}</td><td>{{ s.units }}</td><td>Year {{ s.year_level }}</td><td>{{ s.get_semester_display }}</td>
+        <td>{% for p in s.prerequisites.all %}{{ p.code }}{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</td>
+        <td><span class="badge {% if s.is_active %}green{% else %}urgent{% endif %}">{% if s.is_active %}ACTIVE{% else %}INACTIVE{% endif %}</span></td>
+        <td><a class="btn outline small" href="{% url 'manage_course_edit' s.pk %}">Edit</a></td></tr>
+    {% empty %}<tr><td colspan="8" class="empty">No subjects match.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "portal/manage/pager.html" with noun="subjects" %}
+</section>
+{% endblock %}

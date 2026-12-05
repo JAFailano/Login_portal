@@ -1,0 +1,23 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}{% if editing %}Edit{% else %}Add New{% endif %} Course{% endblock %}
+{% block heading %}{% if editing %}Edit{% else %}Add New{% endif %} Course / Subject{% endblock %}
+{% block subheading %}Configure and integrate a new curriculum unit into Failano University programs{% endblock %}
+{% block content %}
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.{% for e in form.non_field_errors %} {{ e }}{% endfor %}</div>{% endif %}
+  {% if in_use %}<div class="alert error">Students are enrolled in this subject. Changing its units also changes their GWA.</div>{% endif %}
+  <div class="split">
+    <section class="card">
+      <h2>Subject Details &amp; Prerequisite Graph</h2>
+      <div class="two">{% for field in form %}{% if field.name != "is_active" %}{% include "portal/manage/field.html" %}{% endif %}{% endfor %}</div>
+      <hr>
+      <div class="row end"><a class="btn plain" href="{% url 'manage_courses' %}">Cancel</a><button class="btn gold" type="submit">Save Course</button></div>
+    </section>
+    <section class="card">
+      <h2>Subject Controls</h2>
+      <p class="hint">Active subjects will be open for student enrollment and instructor assignment loads.</p>
+      <label class="setting"><b>Enable Subject</b><input type="checkbox" class="switch" name="is_active" {% if form.is_active.value %}checked{% endif %}></label>
+    </section>
+  </div>
+</form>
+{% endblock %}

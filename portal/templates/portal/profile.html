@@ -1,0 +1,51 @@
+{% extends "portal/app.html" %}
+{% block title %}Profile{% endblock %}
+{% block heading %}Student Profile{% endblock %}
+{% block subheading %}Manage your personal and academic record directories{% endblock %}
+{% block content %}
+<div class="split">
+  <div>
+    <section class="card">
+      <div class="section-head"><h2>Personal Information</h2><a class="btn gold" href="{% url 'profile_edit' %}">Edit Profile</a></div>
+      <dl class="info">
+        <div><dt>FULL NAME</dt><dd>{{ student.full_name }}</dd></div>
+        <div><dt>STUDENT ID</dt><dd>{{ student.student_id }}</dd></div>
+        <div><dt>EMAIL ADDRESS</dt><dd>{{ student.email|default:"Not set" }}</dd></div>
+        <div><dt>CONTACT NUMBER</dt><dd>{{ student.contact_number|default:"Not set" }}</dd></div>
+        <div><dt>DATE OF BIRTH</dt><dd>{{ student.date_of_birth|date:"F j, Y"|default:"Not set" }}</dd></div>
+        <div><dt>GENDER</dt><dd>{{ student.gender|default:"Not set" }}</dd></div>
+        <div class="full"><dt>PERMANENT ADDRESS</dt><dd>{{ student.address|default:"Not set" }}</dd></div>
+      </dl>
+    </section>
+    <section class="card">
+      <h2>In Case of Emergency</h2>
+      <dl class="info">
+        <div><dt>CONTACT NAME</dt><dd>{{ student.emergency_name|default:"Not set" }}</dd></div>
+        <div><dt>RELATIONSHIP</dt><dd>{{ student.emergency_relationship|default:"Not set" }}</dd></div>
+        <div><dt>CONTACT NUMBER</dt><dd>{{ student.emergency_number|default:"Not set" }}</dd></div>
+        <div><dt>ALT ADDRESS</dt><dd>{{ student.emergency_address|default:"Not set" }}</dd></div>
+      </dl>
+    </section>
+  </div>
+  <div>
+    <section class="card">
+      <h2>Academic Information</h2>
+      <div class="status">&bull; ENROLLMENT STATUS: {{ student.get_enrollment_status_display|upper }}</div>
+      <dl class="info one">
+        <div><dt>COLLEGE DEPARTMENT</dt><dd>{{ student.department }}</dd></div>
+        <div><dt>PROGRAM COURSE</dt><dd>{{ student.program }} ({{ student.program_code }})</dd></div>
+        <div><dt>YEAR LEVEL</dt><dd>{{ student.year_label }} ({{ student.year_nickname }})</dd></div>
+        <div><dt>SECTION</dt><dd>{{ student.section|default:"Not set" }}</dd></div>
+        <div><dt>CURRICULUM YEAR</dt><dd>{{ student.curriculum }}</dd></div>
+        <div><dt>ACADEMIC STATUS</dt><dd>{{ student.academic_status }} Status</dd></div>
+      </dl>
+    </section>
+    <section class="card dark-card">
+      <span class="label gold-text">EVALUATION PROGRESS</span>
+      <h2>{{ progress.remaining }} Units Remaining</h2>
+      <p>You have completed {{ progress.percent }}% of your major prerequisite requirements successfully.</p>
+      <progress max="100" value="{{ progress.percent }}">{{ progress.percent }}%</progress>
+    </section>
+  </div>
+</div>
+{% endblock %}

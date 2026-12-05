@@ -1,0 +1,42 @@
+{% extends "portal/app.html" %}
+{% load richtext icons %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Welcome back, {{ student.full_name }}! 👋{% endblock %}
+{% block subheading %}{{ student.program }}{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="card"><span class="label">CURRENT SEMESTER</span><i class="dot gold">{% icon "calendar" %}</i>
+    <b>{{ term.get_semester_display|default:"Not set" }}</b><small>{% if term %}AY {{ term.year_label }}{% endif %}</small></div>
+  <div class="card"><span class="label">YEAR LEVEL</span><i class="dot blue">{% icon "user" %}</i>
+    <b>{{ student.year_label }}</b><small>{{ student.academic_status }} Student</small></div>
+  <div class="card"><span class="label">UNITS ENROLLED</span><i class="dot purple">{% icon "layers" %}</i>
+    <b>{{ units }} Units</b><small>{{ subject_count }} Subject{{ subject_count|pluralize }} Total</small></div>
+  <div class="card"><span class="label">GWA</span><i class="dot green">{% icon "award" %}</i>
+    <b>{{ gwa|default_if_none:"N/A" }}</b><small>General Weighted Average</small></div>
+</div>
+<h2>Quick Access</h2>
+<div class="quick">
+  <a class="card" href="{% url 'profile' %}"><i>{% icon "user" 20 %}</i><span><b>Student Profile</b><small>View and update your personal info</small></span></a>
+  <a class="card" href="{% url 'records' %}"><i>{% icon "award" 20 %}</i><span><b>Academic Records</b><small>View your grades and transcript</small></span></a>
+  <a class="card" href="{% url 'subjects' %}"><i>{% icon "layers" 20 %}</i><span><b>Subjects</b><small>Check your enrolled curriculum</small></span></a>
+  <a class="card" href="{% url 'schedule' %}"><i>{% icon "calendar" 20 %}</i><span><b>Schedule</b><small>View weekly calendar &amp; room assignments</small></span></a>
+  <a class="card" href="{% url 'announcements' %}"><i>{% icon "bell" 20 %}</i><span><b>Announcements</b><small>Latest updates from BSIT department</small></span></a>
+  <a class="card" href="{% url 'settings' %}"><i>{% icon "settings" 20 %}</i><span><b>Portal Settings</b><small>Manage accounts and configurations</small></span></a>
+</div>
+<div class="split even">
+  <section>
+    <div class="section-head"><h2>Upcoming Schedule</h2><b class="gold-text">Today - {{ today|date:"F j, Y" }}</b></div>
+    {% for m in classes %}
+    <div class="card line"><div><b class="gold-text">{{ m.start|time:"h:i A" }} - {{ m.end|time:"h:i A" }}</b><small>{{ m.room }}</small></div>
+      <b class="grow">{{ m.subject.title }}</b>{% if m.ongoing %}<span class="badge green">ONGOING</span>{% endif %}</div>
+    {% empty %}<div class="card empty">No classes today.</div>{% endfor %}
+  </section>
+  <section>
+    <div class="section-head"><h2>Latest Announcements</h2><a href="{% url 'announcements' %}">View All</a></div>
+    {% for post in latest %}
+    <div class="card news"><div class="row"><span class="badge {{ post.label|lower }}">{{ post.label }}</span><b class="grow">{{ post.title }}</b><small>{{ post.published_at|date:"M j" }}</small></div>
+      <p>{{ post.body|plaintext|truncatechars:150 }}</p></div>
+    {% empty %}<div class="card empty">No announcements yet.</div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

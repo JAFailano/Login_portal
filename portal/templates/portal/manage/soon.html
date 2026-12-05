@@ -1,0 +1,10 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block subheading %}This screen is not built yet{% endblock %}
+{% block content %}
+<div class="card empty">
+  <p>{{ title }} is coming in a later part.</p>
+  {% if target %}<p style="margin-top:12px"><a class="btn outline" href="{{ target }}">Manage it in Django admin for now</a></p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+@@@ 1 | Attached: Final_Functional_System_Rubric.pdf
+This is the criteria. Do not generate yet.
+@@@ 2 | 
+we are task to use vs studio code. We will be using  python and django. make a steps for making the system. Do not generate yet
+@@@ 3 | 
+i have a design i created in the figma.
+@@@ 4 | 
+Use Figma for this
+@@@ 5 | 
+https://www.figma.com/design/3vGMl0P5WWeqRul29q62ws/Student-Portal?node-id=0-1  is this correct?
+@@@ 6 | 
+we will be creating the system first before the documentation.
+@@@ 7 | 
+Create a spreadsheet from your last answer.
+@@@ 8 | 
+i chose A
+@@@ 9 | 
+i also have the admin design in figma. But we will be creating the student interface first
+@@@ 10 | 
+https://www.figma.com/design/3vGMl0P5WWeqRul29q62ws/Student-Portal?node-id=33-2  this is my admin design
+@@@ 11 | 
+So how about we make a system to make this UI can interact with the user as expected?
+@@@ 12 | 
+yes i confirmed you to make the system exactly the same in the figma design.
+@@@ 13 | Attached: text excerpt "pip install -r requirements.txt"
+(.venv) PS D:\DEVELOPER\student_portal> pip install -r requirements.txt
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
+
+Here what it shows after this command bash
+@@@ 14 | 
+what command for admin access in the url?
+@@@ 15 | Attached: screenshot of the Django admin login
+why does the expected interface in figma does not appear on the login page including the dashboards.
+@@@ 16 | 
+so what's the url for student login?
+@@@ 17 | 
+okay looks very great it's exactly the same.
+@@@ 18 | Attached: screenshot of the Personal Information card
+it's all functional as you expected for me to do. It just bother me where to edit the date of birth and gender
+@@@ 19 | 
+no let the admin take control of that.
+@@@ 20 | 
+does the system responsive whether desktop or not once someone accessed when it's deployed?
+@@@ 21 | 
+yeah, i know. just wondering if it is responsive
+@@@ 22 | 
+okay we are done making the student page.
+@@@ 23 | Attached: text excerpt about keeping prompts
+could you please make a doc copy for this
+@@@ 24 | 
+okay thankyou
+@@@ 25 | 
+next the admi n side
+@@@ 26 | 
+yes
+@@@ 27 | 
+should i paste it inside the  student portal side or in a different folder?
+@@@ 28 | 
+could you please make them at once without damaging any data? The recent one and the current.
+@@@ 29 | 
+this is the pathD:\DOWNLOADS\admin_update\admin_update
+@@@ 30 | 
+i mean how to integrate the existing student portal to the new admin portal
+@@@ 31 | 
+can we put then in the same folder in student portal?
+@@@ 32 | Attached: screenshot of the "open this .py file" window
+which tool should i select?
+@@@ 33 | 
+it's done what url should i put for accessing the admin page?
+@@@ 34 | Attached: screenshot of a 404 page and the terminal
+this what happen after opening the url
+@@@ 35 | Attached: terminal output of the server start (not reproduced here)
+is this right?
+@@@ 36 | Attached: text excerpt with a Get-ChildItem command, and its list of file paths (not reproduced here)
+after running this, this shows:
+@@@ 37 | 
+it's currently working
+@@@ 38 | 
+where to see the reset password code?
+@@@ 39 | Attached: text excerpt about editing John's record
+where?
+@@@ 40 | 
+all done.
+@@@ 41 | 
+part 2
+@@@ 42 | 
+No classes exist for section BSIT-2C this term. Add them under Classes & Grades, then approve.
+TOTAL ENROLLED3Verified BSIT enrollees
+PENDING APPLICATIONS3Awaiting admin sign-off
+
+can't approved it says: No classes exist for section BSIT-2C this term. Add them under Classes & Grades, then approve.
+TOTAL ENROLLED3Verified BSIT enrollees
+PENDING APPLICATIONS3Awaiting admin sign-off
+@@@ 43 | 
+Not added because of prerequisites: IT221 (needs IT121); IT222 (needs IT122); IT224 (needs IT211); IT225 (needs MATH101)
+@@@ 44 | 
+it says approved
+@@@ 45 | 
+part 3
+@@@ 46 | 
+in the admin side of adding a new student. In the Student ID part i want to make the ID number not constant.
+@@@ 47 | 
+all done. Shall we proceed to the next requirements?

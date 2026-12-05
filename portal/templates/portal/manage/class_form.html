@@ -1,0 +1,12 @@
+{% extends "portal/manage/base.html" %}
+{% block title %}{% if editing %}Edit{% else %}Add{% endif %} Class{% endblock %}
+{% block heading %}{% if editing %}Edit Class{% else %}Add New Class{% endif %}{% endblock %}
+{% block subheading %}Assign a subject, section and instructor{% endblock %}
+{% block content %}
+<form method="post" class="card narrow" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alert error" role="alert">Nothing was saved. Fix the fields marked below.{% for e in form.non_field_errors %} {{ e }}{% endfor %}</div>{% endif %}
+  {% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+    {% for e in field.errors %}<p class="err">{{ e }}</p>{% endfor %}{% endfor %}
+  <div class="row end"><a class="btn plain" href="{% url 'manage_classes' %}">Cancel</a><button class="btn gold" type="submit">Save Class</button></div>
+</form>
+{% endblock %}

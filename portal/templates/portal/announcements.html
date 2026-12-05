@@ -1,0 +1,29 @@
+{% extends "portal/app.html" %}
+{% load richtext %}
+{% block title %}Announcements{% endblock %}
+{% block heading %}Announcements{% endblock %}
+{% block subheading %}Important news, notices, and activity updates from Failano University{% endblock %}
+{% block content %}
+<nav class="tabs">
+  <a href="{% url 'announcements' %}" class="{% if not category %}on{% endif %}">All</a>
+  {% for value, name in categories %}<a href="?category={{ value }}" class="{% if category == value %}on{% endif %}">{{ name }}</a>{% endfor %}
+</nav>
+{% for post in page %}
+<article class="card news large">
+  <div class="row"><span class="badge {{ post.label|lower }}">{{ post.label }}</span><h3 class="grow">{{ post.title }}</h3><small>Posted {{ post.published_at|date:"M d, Y" }}</small></div>
+  <div class="rich">{{ post.body|richtext }}</div>
+  {% if post.attachment %}<p><a href="{% url 'attachment' post.pk %}">Download attachment: {{ post.attachment_name }}</a></p>{% endif %}<hr>
+  <small><b class="gold-text">Department:</b> {{ post.department }}</small>
+</article>
+{% empty %}<div class="card empty">No announcements in this category.</div>{% endfor %}
+{% if page.paginator.count %}
+<div class="row between pager">
+  <small>Showing {{ page.start_index }}-{{ page.end_index }} of {{ page.paginator.count }} announcements</small>
+  <div class="row">
+    {% if page.has_previous %}<a href="?category={{ category }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    {% for n in page.paginator.page_range %}<a href="?category={{ category }}&page={{ n }}" class="{% if n == page.number %}on{% endif %}">{{ n }}</a>{% endfor %}
+    {% if page.has_next %}<a href="?category={{ category }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

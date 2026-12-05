@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}
+{% load icons %}
+{% block title %}Admin login{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "portal/brand_panel.html" %}
+  <section class="auth-main">
+    {% include "portal/crest.html" with portal_name="BSIT ADMIN PORTAL" %}
+    <div class="auth-form">
+      <h1>ADMIN LOGIN</h1><p class="muted center">Enter your administrator credentials</p>
+      {% include "portal/messages.html" %}
+      {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" novalidate>{% csrf_token %}
+        <label for="identifier">Admin ID / Username</label>
+        <div class="input">{% icon "user" %}<input id="identifier" name="identifier" value="{{ identifier }}" placeholder="Enter your admin ID or username" autocomplete="username"></div>
+        <label for="password">Password</label>
+        <div class="input">{% icon "lock" %}<input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="reveal" aria-label="Show password">{% icon "eye" %}</button></div>
+        <div class="row between">
+          <label class="check"><input type="checkbox" name="remember"> Remember me</label>
+          <a href="{% url 'manage_forgot' %}">Forgot Password?</a>
+        </div>
+        <button class="btn gold block" type="submit">LOGIN AS ADMINISTRATOR</button>
+      </form>
+    </div>
+    <div class="auth-foot"><a href="{% url 'about' %}">System Documentation</a><br><small>&copy; 2026 Failano University. All rights reserved.</small></div>
+  </section>
+</div>
+{% endblock %}
