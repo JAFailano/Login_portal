@@ -418,10 +418,12 @@ class BootstrapAdminTests(TestCase):
         call_command("bootstrap_admin", stdout=out)
         return out.getvalue()
 
+    @mock.patch.dict("os.environ", {}, clear=True)
     def test_does_nothing_when_env_vars_are_unset(self):
-        before = User.objects.count()
+        before_users, before_profiles = User.objects.count(), AdminProfile.objects.count()
         output = self.run_command()
-        self.assertEqual(User.objects.count(), before)
+        self.assertEqual(User.objects.count(), before_users)
+        self.assertEqual(AdminProfile.objects.count(), before_profiles)
         self.assertIn("skipping", output)
 
     @mock.patch.dict("os.environ", ENV)
@@ -442,16 +444,62 @@ class BootstrapAdminTests(TestCase):
         self.assertEqual(AdminProfile.objects.filter(admin_id="ADM-BOSS-01").count(), 1)
 
     @mock.patch.dict("os.environ", ENV)
+    def test_rerun_with_a_new_password_updates_login(self):
+        self.run_command()
+        with mock.patch.dict("os.environ", {"BOOTSTRAP_ADMIN_PASSWORD": "Second#456"}):
+            self.run_command()
+        user = User.objects.get(username="bossadmin")
+        self.assertFalse(user.check_password("Bootstrap#123"))
+        self.assertTrue(user.check_password("Second#456"))
+
+    @mock.patch.dict("os.environ", ENV)
     def test_refuses_to_overwrite_a_non_admin_account(self):
-        User.objects.create_user("bossadmin", password="Whatever#123")
+        student = User.objects.create_user("bossadmin", password="Whatever#123")
         output = self.run_command()
         self.assertIn("not an admin account", output)
         self.assertFalse(AdminProfile.objects.filter(admin_id="ADM-BOSS-01").exists())
+        student.refresh_from_db()
+        self.assertFalse(student.is_staff)
+        self.assertTrue(student.check_password("Whatever#123"))
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_weak_password_is_refused_and_creates_nothing(self):
+        before_users, before_profiles = User.objects.count(), AdminProfile.objects.count()
+        with mock.patch.dict("os.environ", {"BOOTSTRAP_ADMIN_PASSWORD": "weak"}):
+            output = self.run_command()
+        self.assertIn("does not meet requirements", output)
+        self.assertEqual(User.objects.count(), before_users)
+        self.assertEqual(AdminProfile.objects.count(), before_profiles)
+        self.assertNotIn("weak", output)
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_admin_id_mismatch_on_update_is_refused(self):
+        self.run_command()
+        with mock.patch.dict("os.environ", {"BOOTSTRAP_ADMIN_ID": "ADM-OTHER-02"}):
+            output = self.run_command()
+        self.assertIn("admin_id mismatch", output)
+        profile = AdminProfile.objects.get(user__username="bossadmin")
+        self.assertEqual(profile.admin_id, "ADM-BOSS-01")
+
+    @mock.patch.dict("os.environ", ENV)
+    def test_admin_id_already_used_by_another_account_is_refused_on_create(self):
+        other = User.objects.create_user("otheradmin", is_staff=True, password="Other#123")
+        AdminProfile.objects.create(user=other, admin_id="ADM-BOSS-01", full_name="Other Admin")
+        output = self.run_command()
+        self.assertIn("already used by a different account", output)
+        self.assertFalse(User.objects.filter(username="bossadmin").exists())
 
     @mock.patch.dict("os.environ", ENV)
     def test_the_password_is_never_printed(self):
         output = self.run_command()
         self.assertNotIn("Bootstrap#123", output)
+        User.objects.get(username="bossadmin").delete()
+        with mock.patch.dict("os.environ", {"BOOTSTRAP_ADMIN_PASSWORD": "weak"}):
+            weak_output = self.run_command()
+        self.assertNotIn("weak", weak_output)
+        User.objects.create_user("bossadmin", password="Whatever#123")
+        refusal_output = self.run_command()
+        self.assertNotIn("Bootstrap#123", refusal_output)
 
 
 class DocumentationTests(TestCase):

@@ -30,7 +30,17 @@ class Command(BaseCommand):
                 "bootstrap_admin: one or more BOOTSTRAP_ADMIN_* env vars not set, skipping.")
             return
 
-        existing = User.objects.filter(username=username).first()
+        if len(username) > 150:
+            self.stdout.write(
+                "bootstrap_admin: BOOTSTRAP_ADMIN_USERNAME is too long (max 150 characters); "
+                "refusing.")
+            return
+        if len(admin_id) > 20:
+            self.stdout.write(
+                "bootstrap_admin: BOOTSTRAP_ADMIN_ID is too long (max 20 characters); refusing.")
+            return
+
+        existing = User.objects.filter(username__iexact=username).first()
 
         if existing is None:
             candidate = User(username=username)
@@ -52,7 +62,7 @@ class Command(BaseCommand):
                     f"bootstrap_admin: username '{username}' already exists and is not an "
                     "admin account; refusing to overwrite.")
                 return
-            if profile.admin_id != admin_id:
+            if profile.admin_id.lower() != admin_id.lower():
                 self.stdout.write(
                     f"bootstrap_admin: admin_id mismatch for existing user '{username}'; "
                     "refusing to change it.")
@@ -63,8 +73,8 @@ class Command(BaseCommand):
                 existing.is_active = True
                 existing.save()
         else:
-            if AdminProfile.objects.filter(admin_id=admin_id).exclude(
-                    user__username=username).exists():
+            if AdminProfile.objects.filter(admin_id__iexact=admin_id).exclude(
+                    user__username__iexact=username).exists():
                 self.stdout.write(
                     f"bootstrap_admin: admin_id '{admin_id}' is already used by a different "
                     "account; refusing.")
